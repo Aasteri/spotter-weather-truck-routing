@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: spotter-weather-truck-routing
+    runtime: python
+    plan: free
+    buildCommand: |
+      cd frontend && npm ci && npm run build && cd ../backend
+      pip install -r requirements.txt
+      python manage.py collectstatic --noinput
+    startCommand: cd backend && gunicorn config.wsgi:application --bind 0.0.0.0:$PORT --workers 2 --threads 4 --timeout 60
+    envVars:
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: NODE_VERSION
+        value: "22"
+      - key: PYTHON_VERSION
+        value: "3.13.5"

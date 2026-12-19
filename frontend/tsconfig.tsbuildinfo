@@ -1,0 +1,1 @@
+{"root":["./src/App.tsx","./src/api.ts","./src/main.tsx","./src/types.ts","./src/vite-env.d.ts","./src/components/CheckpointTable.tsx","./src/components/HeatmapControls.tsx","./src/components/RouteMap.tsx","./src/components/RouteSummaryList.tsx","./src/components/TripForm.tsx","./src/components/WeatherHeatmapLayer.ts"],"version":"5.9.3"}
